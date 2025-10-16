@@ -10,11 +10,11 @@ import { computed } from 'vue';
 const router = useRouter()
 const authStore = useAuthStore()
 const checkSheetPermissionId = '19562907623104'
-const checkSheetIsAvailable = computed(() => authStore.$state.user?.authorities.find(item => item.authority === checkSheetPermissionId))
+const checkSheetIsAvailable = computed(() => authStore.$state.user?.authorities?.find(item => item.authority === checkSheetPermissionId))
 const sewingSheetPermissionId = '19589450456000'
-const sewingSheetIsAvailable = computed(() => authStore.$state.user?.authorities.find(item => item.authority === sewingSheetPermissionId))
+const sewingSheetIsAvailable = computed(() => authStore.$state.user?.authorities?.find(item => item.authority === sewingSheetPermissionId))
 const whiteBilletInspectionPermissionId = '19165007006400'
-const whiteBilletInspectionIsAvailable = computed(() => authStore.$state.user?.authorities.find(item => item.authority === whiteBilletInspectionPermissionId))
+const whiteBilletInspectionIsAvailable = computed(() => authStore.$state.user?.authorities?.find(item => item.authority === whiteBilletInspectionPermissionId))
 </script>
 
 <template>

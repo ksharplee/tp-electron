@@ -1,4 +1,6 @@
+import { useAuthStore } from '@/stores/app-auth'
 import { useStorage } from '@vueuse/core'
+import { storeToRefs } from 'pinia'
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 
@@ -64,12 +66,11 @@ const router = createRouter({
 })
 
 router.beforeEach((_to, from, next) => {
-  // if (from.path !== '/') {
-  //   localStorage.setItem('prev-page', from.path)
-  // }
-  const accessToken = useStorage('accessToken', '')
+  const { accessToken, user } = storeToRefs(useAuthStore())
+  // console.log('🚀 - user:', user.value)
+  // console.log('🚀 - accessToken:', accessToken.value)
 
-  if (_to.path !== '/login' && !accessToken.value) {
+  if (_to.path !== '/login' && (!accessToken.value || !user.value)) {
     next('/login')
   } else {
     next()
