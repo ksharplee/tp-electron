@@ -4,7 +4,7 @@ import router from '@/router'
 import { useAuthStore } from '@/stores/app-auth'
 import { storeToRefs } from 'pinia'
 import { useErrorStore } from '@/stores/app-error'
-console.log(import.meta.env.VITE_APP_API_URL)
+// console.log(import.meta.env.VITE_APP_API_URL)
 const apiClient = axios.create({
   url: '/',
   // `method` 是创建请求时使用的方法

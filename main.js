@@ -6,14 +6,16 @@ const createWindow = () => {
     width: 800,
     height: 600,
     webPreferences: {
+      nodeIntegration: false, // Disable Node.js integration for security
       // 保持默认安全设置；如需要在渲染进程使用 Node API，可改为 true（开发时）
       contextIsolation: true,
-      nodeIntegration: false,
+      enableRemoteModule: false, // Disable remote module
+      // preload: path.join(__dirname, 'preload.js'), // Optional: Use a preload script for controlled API exposure
       devTools: true,
     },
-  });
+  })
 
-  const indexPath = path.join(__dirname, 'dist/index.html');
+  const indexPath = path.join(__dirname, 'dist', 'index.html')
   win.loadFile(indexPath).catch((err) => {
     console.error('loadFile failed:', err);
   });

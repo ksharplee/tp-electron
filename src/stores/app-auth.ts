@@ -1,5 +1,6 @@
 import { setErrorToStore } from '@/lib/functions'
 import { authRequest } from '@/lib/requests'
+import router from '@/router'
 import { StorageSerializers, useStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { computed, ref, type Ref } from 'vue'
@@ -15,10 +16,7 @@ export const useAuthStore = defineStore('app-auth', () => {
   const isLoginExpired = ref(false)
 
   const selfCollect = computed(
-    () =>
-      !!user.value?.authorities?.find(
-        item => item.authority === '18787695656646',
-      ),
+    () => !!user.value?.authorities?.find((item) => item.authority === '18787695656646'),
   )
 
   const loadUser = async () => {
@@ -70,9 +68,7 @@ export const useAuthStore = defineStore('app-auth', () => {
   }
 
   const refreshAccessToken = async () => {
-    const res = (
-      await authRequest.refreshToken({ token: refreshToken.value || '' })
-    )?.data
+    const res = (await authRequest.refreshToken({ token: refreshToken.value || '' }))?.data
 
     if (res.code === 200) {
       accessToken.value = res.data.token
@@ -92,8 +88,7 @@ export const useAuthStore = defineStore('app-auth', () => {
     accessToken.value = null
     refreshToken.value = null
     user.value = null
-    // clearMenuStore()
-    location.href = '/login'
+    router.replace({ name: 'login' })
   }
 
   // const tokenExpiration = (token: string): number => {

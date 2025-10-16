@@ -1,26 +1,31 @@
 import { useAuthStore } from '@/stores/app-auth'
-import { useStorage } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import Login from '../views/Login.vue'
+import AppLayout from '../views/AppLayout.vue'
+import Home from '../views/Home.vue'
+import CheckSheet from '../views/CheckSheet.vue'
+import SewingSheet from '../views/SewingSheet.vue'
+import WhiteBilletInspection from '../views/WhiteBilletInspection.vue'
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/login',
     name: 'login',
-    component: () => import('../views/Login.vue'),
+    component: Login,
   },
   {
     path: '/',
     // route level code-splitting
     // this generates a separate chunk (About.[hash].js) for this route
     // which is lazy-loaded when the route is visited.
-    component: () => import('../views/AppLayout.vue'),
+    component: AppLayout,
     children: [
       {
         path: '/',
         name: 'home',
-        component: () => import('../views/Home.vue'),
+        component: Home,
         meta: {
           key: 'home',
         },
@@ -28,7 +33,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: '/check-sheet',
         name: 'check-sheet',
-        component: () => import('../views/CheckSheet.vue'),
+        component: CheckSheet,
         meta: {
           key: 'check-sheet',
         },
@@ -36,7 +41,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: '/sewing-sheet',
         name: 'sewing-sheet',
-        component: () => import('../views/SewingSheet.vue'),
+        component: SewingSheet,
         meta: {
           key: 'sewing-sheet',
         },
@@ -44,7 +49,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: '/white-billet-inspection',
         name: 'white-billet-inspection',
-        component: () => import('../views/WhiteBilletInspection.vue'),
+        component: WhiteBilletInspection,
         meta: {
           key: 'white-billet-inspection',
         },
@@ -54,7 +59,7 @@ const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHashHistory(),
   scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition

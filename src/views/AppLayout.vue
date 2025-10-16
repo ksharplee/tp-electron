@@ -11,12 +11,10 @@ import { NLayout } from 'naive-ui';
         name="fade-enlarge"
         mode="out-in"
       >
-        <KeepAlive>
-          <Component
-            :is="Component"
-            :key="$route.name"
-          />
-        </KeepAlive>
+        <Component
+          :is="Component"
+          :key="$route.name"
+        />
       </Transition>
     </RouterView>
   </div>
