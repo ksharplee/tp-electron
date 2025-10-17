@@ -263,6 +263,11 @@ const handleChangeNumber = () => {
 }
 
 const handleAfterEnter = () => {
+  if (!store.$state.storeListData.records.length) {
+    store.loadDataList({
+      page: 1, pageSize: 10, menuId: "19589442016960"
+    })
+  }
   nextTick(() => {
     showScanModal.value = true
   })
