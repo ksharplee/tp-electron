@@ -284,6 +284,7 @@ onMounted(() => handleAfterEnter())
   <NCard
     size="small"
     class="min-h-screen"
+    header-class="bg-modal-header"
     content-class="flex flex-col"
   >
     <template #header>

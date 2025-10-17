@@ -372,14 +372,22 @@ const { tableRef } = useTableCellProvider(
 </script>
 
 <template>
-  <NCard size="small" class="min-h-screen">
+  <NCard
+    size="small"
+    class="min-h-screen"
+    header-class="bg-modal-header"
+  >
     <template #header>
       <NH3 class="!mb-0">
         <NText type="info">分检</NText>
       </NH3>
     </template>
     <template #header-extra>
-      <NButton quaternary icon-placement="right" @click="router.back()">
+      <NButton
+        quaternary
+        icon-placement="right"
+        @click="router.back()"
+      >
         <template #icon>
           <IconBack class="rotate-180" />
         </template>

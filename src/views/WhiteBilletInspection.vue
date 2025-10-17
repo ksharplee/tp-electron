@@ -20,7 +20,7 @@ const emit = defineEmits<{
   'update:submitted': []
 }>()
 
-const store: FormCommonStore = inject('store', () => useProduceWhiteBilletInspectionStore())
+const store = useProduceWhiteBilletInspectionStore()
 const scanning = ref(false)
 const handleGetByBarcode = (e: MouseEvent | KeyboardEvent) => {
   e.preventDefault()
@@ -29,7 +29,7 @@ const handleGetByBarcode = (e: MouseEvent | KeyboardEvent) => {
       scanning.value = true
       store.getByBarcode({
         weavingBarcode: formValue.value.weavingBarcode?.trim(),
-        qltStdId: store.$state.storeListData.billConfig?.qualityInspectionStdId
+        // qltStdId: store.$state.storeListData.billConfig?.qualityInspectionStdId
       }).then((res: string | any[]) => {
         if (res.length) {
           const item = res[0]
@@ -363,7 +363,11 @@ onBeforeUnmount(() => handleAfterLeave())
 </script>
 
 <template>
-  <NCard size="small" class="min-h-screen">
+  <NCard
+    size="small"
+    class="min-h-screen"
+    header-class="bg-modal-header"
+  >
     <template #header>
       <NH3 class="!mb-0">
         <NText type="primary">台检</NText>
@@ -769,7 +773,7 @@ onBeforeUnmount(() => handleAfterLeave())
                 :class="{ 'text-error': (formSubmitValue.secondQty || 0) >= ((formSubmitValue.canBeInspectedQty || 0) - (formSubmitValue.errorQty || 0)) }"
               >
                 剩余: {{ Math.max(0, (formSubmitValue.canBeInspectedQty || 0) -
-                  (formSubmitValue.errorQty || 0) - (formSubmitValue.secondQty || 0)) }}
+                (formSubmitValue.errorQty || 0) - (formSubmitValue.secondQty || 0)) }}
               </span>
             </div>
           </template>

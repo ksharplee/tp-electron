@@ -360,7 +360,7 @@ defineExpose({
       >
         <NH6
           prefix="bar"
-          class="mb-0"
+          class="!mb-0"
         >
           <NText type="primary">
             {{ title }}
