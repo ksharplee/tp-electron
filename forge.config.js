@@ -37,6 +37,19 @@ module.exports = {
       config: {},
     },
   ],
+  publishers: [
+    {
+      name: '@electron-forge/publisher-github',
+      config: {
+        repository: {
+          owner: 'TP',
+          name: 'tp-electron',
+        },
+        prerelease: false,
+        draft: true, // 草稿模式，true 便于手动审核
+      },
+    },
+  ],
   plugins: [
     {
       name: '@electron-forge/plugin-auto-unpack-natives',

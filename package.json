@@ -15,10 +15,15 @@
     "lint": "eslint . --fix",
     "build-and-make": "npm run build && npm run make --verbose",
     "format": "prettier --write src/",
+    "publish": "electron-forge publish",
     "make": "electron-forge make"
   },
   "author": "TP",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ksharplee/tp-electron.git"
+  },
   "devDependencies": {
     "@electron-forge/cli": "^7.10.2",
     "@electron-forge/maker-deb": "^7.10.2",
@@ -27,6 +32,7 @@
     "@electron-forge/maker-zip": "^7.10.2",
     "@electron-forge/plugin-auto-unpack-natives": "^7.10.2",
     "@electron-forge/plugin-fuses": "^7.10.2",
+    "@electron-forge/publisher-github": "^7.10.2",
     "@electron/fuses": "^1.8.0",
     "@tsconfig/node22": "^22.0.2",
     "@types/jsdom": "^21.1.7",
@@ -72,10 +78,12 @@
     "@vueuse/router": "^11.1.0",
     "axios": "^1.7.7",
     "dayjs": "^1.11.13",
+    "electron-log": "^5.4.3",
     "electron-squirrel-startup": "^1.0.1",
     "pinia": "^2.2.4",
     "qs": "^6.13.0",
     "tailwindcss": "^4.1.14",
+    "update-electron-app": "^3.1.1",
     "vue": "^3.5.22",
     "vue-router": "^4.5.1"
   }

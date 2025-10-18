@@ -7,6 +7,14 @@ if (require('electron-squirrel-startup')) {
   return;
 }
 
+// 自动更新
+require('update-electron-app')({
+  repo: 'ksharplee/tp-electron',
+  updateInterval: '1 hour',
+  logger: require('electron-log')
+});
+
+
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,
