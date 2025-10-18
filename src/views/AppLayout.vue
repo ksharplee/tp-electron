@@ -28,15 +28,15 @@ errorStore.$subscribe((mutation: unknown, state: { asyncError: AxiosResponseInte
 })
 
 // 使用 $subscribe 订阅 authStore 的变化
-authStore.$subscribe((mutation, state) => {
-  if (state.isLoginExpired) {
-    notifyError({
-      content: '登录已过期, 请重新登录',
-    })
-    // 重置状态，避免重复通知
-    authStore.isLoginExpired = false
-  }
-})
+// authStore.$subscribe((mutation, state) => {
+//   if (state.isLoginExpired) {
+//     notifyError({
+//       content: '登录已过期, 请重新登录',
+//     })
+//     // 重置状态，避免重复通知
+//     authStore.isLoginExpired = false
+//   }
+// })
 </script>
 
 <template>

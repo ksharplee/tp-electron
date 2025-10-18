@@ -1,6 +1,12 @@
 const { app, BrowserWindow } = require('electron/main');
 const path = require('path');
 
+// 处理 Squirrel.Windows 事件
+if (require('electron-squirrel-startup')) {
+  app.quit(); // 安装/卸载时退出
+  return;
+}
+
 const createWindow = () => {
   const win = new BrowserWindow({
     width: 800,

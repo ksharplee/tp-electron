@@ -13,6 +13,7 @@
     "build-only": "vite build",
     "type-check": "vue-tsc --build",
     "lint": "eslint . --fix",
+    "build-and-make": "npm run build && npm run make --verbose",
     "format": "prettier --write src/",
     "make": "electron-forge make"
   },

@@ -612,11 +612,11 @@ onMounted(() => handleAfterEnter())
                 }"
               >扫描</NButton>
             </NFlex>
-            <NButton
+            <!-- <NButton
               secondary
               type="error"
               @click="emit('update:show', false)"
-            >退出</NButton>
+            >退出</NButton> -->
           </NFlex>
         </NFlex>
       </template>
