@@ -43,3 +43,6 @@ electron 用于把web页面做成能够在windows操作系统运行的exe程序�
 3. 2560x1600：常见于高端平板，如Surface Pro 7+或Surface Pro 8，提供更高的清晰度，约252 PPI。
 4. 2880x1920：部分高端型号如Surface Pro 9，PPI约为267，画面更细腻。
 5. 2736x1824：Surface Pro 4到Surface Pro 7的典型分辨率，PPI约为267。
+
+
+### 发布用仓库
